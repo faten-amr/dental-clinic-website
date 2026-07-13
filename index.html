@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azure Dental Clinic — Modern Dentistry, Clear Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --ice:#f2fafd;
+    --ice-2:#e8f6fc;
+    --sky:#3fa6dc;
+    --sky-light:#7ed0ef;
+    --sky-soft:#dff2fa;
+    --deep:#0b5d8c;
+    --navy:#083a54;
+    --ink:#0d3245;
+    --ink-soft:#4c7086;
+    --line:#d7ecf5;
+    --shadow-sm: 0 10px 25px -12px rgba(11,93,140,.25);
+    --shadow-lg: 0 30px 60px -25px rgba(8,58,84,.35);
+    --radius: 22px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; color:var(--navy); line-height:1.15;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--deep); background:var(--sky-soft);
+    padding:7px 16px; border-radius:99px;
+  }
+  .eyebrow::before{content:''; width:6px; height:6px; border-radius:50%; background:var(--sky);}
+  .container{max-width:1200px; margin:0 auto; padding:0 32px;}
+  section{position:relative;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:15px 30px; border-radius:99px; font-weight:700; font-size:.95rem;
+    border:2px solid transparent; cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--deep); color:var(--white); box-shadow:var(--shadow-sm); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 20px 35px -15px rgba(11,93,140,.55); background:#0a4f78;}
+  .btn-outline{ background:transparent; border-color:var(--white); color:var(--white); }
+  .btn-outline:hover{ background:var(--white); color:var(--deep); transform:translateY(-3px);}
+  .btn-outline-dark{ background:transparent; border-color:var(--deep); color:var(--deep); }
+  .btn-outline-dark:hover{ background:var(--deep); color:var(--white); transform:translateY(-3px);}
+  .btn-block{width:100%;}
+  .btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:3px solid var(--sky-light); outline-offset:2px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(255,255,255,.85); backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .nav.scrolled{ border-color:var(--line); box-shadow:0 6px 24px -18px rgba(8,58,84,.5);}
+  .nav-inner{
+    max-width:1200px; margin:0 auto; padding:16px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:600; font-size:1.25rem; color:var(--navy);}
+  .logo-mark{width:38px; height:38px; flex-shrink:0;}
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links a{ font-weight:600; font-size:.94rem; color:var(--ink-soft); position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:var(--sky);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--navy);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-phone{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--deep); font-size:.92rem;}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer;}
+  .nav-toggle span{display:block; width:24px; height:2px; background:var(--navy); margin:5px 0; transition:.3s;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:158px 0 90px;
+    background:
+      radial-gradient(1100px 600px at 85% -10%, var(--sky-soft), transparent 60%),
+      linear-gradient(180deg, var(--ice) 0%, var(--white) 100%);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;
+  }
+  .hero h1{ font-size:clamp(2.4rem, 4vw, 3.6rem); margin-bottom:22px; }
+  .hero h1 em{ font-style:italic; color:var(--sky); font-weight:500; }
+  .hero p.lead{ font-size:1.12rem; color:var(--ink-soft); max-width:520px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+  .hero-stats{ display:flex; gap:38px; flex-wrap:wrap; }
+  .hero-stat b{ display:block; font-family:'Fraunces',serif; font-size:1.7rem; color:var(--navy);}
+  .hero-stat span{ font-size:.85rem; color:var(--ink-soft); }
+
+  .hero-visual{ position:relative; }
+  .hero-photo-frame{
+    position:relative; border-radius:32px; overflow:hidden; box-shadow:var(--shadow-lg);
+    aspect-ratio:4/4.6;
+  }
+  .hero-photo-frame img{ width:100%; height:100%; object-fit:cover; }
+  .hero-blob{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    background:linear-gradient(135deg, var(--sky-light), var(--sky));
+    filter:blur(10px); opacity:.35; z-index:-1;
+  }
+  .hero-blob.b1{ top:-60px; right:-80px; }
+  .hero-blob.b2{ bottom:-90px; left:-60px; width:220px; height:220px; opacity:.25;}
+  .float-card{
+    position:absolute; background:var(--white); border-radius:18px; padding:14px 18px;
+    box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:12px;
+  }
+  .float-card.rating{ top:26px; left:-30px; }
+  .float-card.rating .stars{ color:#ffb020; font-size:.85rem; letter-spacing:2px;}
+  .float-card.rating b{ font-family:'Fraunces',serif; font-size:1.1rem; display:block;}
+  .float-card.patients{ bottom:34px; right:-26px; }
+  .avatar-stack{ display:flex; }
+  .avatar-stack img{ width:34px; height:34px; border-radius:50%; border:2px solid var(--white); object-fit:cover; margin-left:-10px;}
+  .avatar-stack img:first-child{ margin-left:0; }
+
+  /* ---------- wave divider (signature) ---------- */
+  .wave{ display:block; width:100%; height:auto; }
+  .wave-sky path{ fill:var(--sky); }
+  .wave-ice path{ fill:var(--ice); }
+  .wave-white path{ fill:var(--white); }
+  .wave-navy path{ fill:var(--navy); }
+
+  /* ---------- trust strip ---------- */
+  .trust{ background:var(--white); padding:0 0 60px; }
+  .trust-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+    padding:26px 0;
+  }
+  .trust-item{ display:flex; align-items:center; gap:14px; }
+  .trust-item .ic{
+    width:46px; height:46px; border-radius:14px; background:var(--sky-soft);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .trust-item .ic svg{ width:22px; height:22px; stroke:var(--deep); }
+  .trust-item strong{ display:block; font-size:.95rem; color:var(--navy);}
+  .trust-item span{ font-size:.82rem; color:var(--ink-soft); }
+
+  /* ---------- section heading ---------- */
+  .sec-head{ max-width:640px; margin-bottom:52px; }
+  .sec-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .sec-head h2{ font-size:clamp(1.9rem, 3vw, 2.6rem); margin:14px 0 16px; }
+  .sec-head p{ color:var(--ink-soft); font-size:1.03rem; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ background:var(--ice); padding:100px 0 120px; }
+  .services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .service-card{
+    background:var(--white); border-radius:var(--radius); padding:34px 28px;
+    box-shadow:var(--shadow-sm); transition:transform .3s ease, box-shadow .3s ease;
+    border:1px solid var(--line);
+  }
+  .service-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+  .service-ic{
+    width:56px; height:56px; border-radius:16px; margin-bottom:20px;
+    background:linear-gradient(135deg, var(--sky), var(--deep));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .service-ic svg{ width:28px; height:28px; stroke:var(--white); fill:none; }
+  .service-card h3{ font-size:1.2rem; margin-bottom:10px; }
+  .service-card p{ color:var(--ink-soft); font-size:.94rem; margin-bottom:18px; }
+  .service-card a{ font-weight:700; font-size:.88rem; color:var(--deep); display:inline-flex; align-items:center; gap:6px; }
+  .service-card a svg{ width:14px; height:14px; transition:transform .2s ease; }
+  .service-card a:hover svg{ transform:translateX(4px); }
+
+  /* ---------- WHY CHOOSE ---------- */
+  .why{ padding:110px 0; background:var(--white); }
+  .why-grid{ display:grid; grid-template-columns:.95fr 1.05fr; gap:64px; align-items:center; }
+  .why-photo{ position:relative; }
+  .why-photo img{ width:100%; border-radius:28px; box-shadow:var(--shadow-lg); aspect-ratio:5/4.3; object-fit:cover; }
+  .why-badge{
+    position:absolute; bottom:-26px; left:-26px; background:var(--deep); color:var(--white);
+    padding:22px 26px; border-radius:20px; box-shadow:var(--shadow-lg);
+  }
+  .why-badge b{ font-family:'Fraunces',serif; font-size:2rem; display:block; }
+  .why-badge span{ font-size:.8rem; opacity:.85; }
+  .why-list{ display:grid; gap:22px; margin-top:30px; }
+  .why-list li{ display:flex; gap:16px; }
+  .why-list .num{
+    font-family:'Fraunces',serif; font-weight:600; color:var(--sky); font-size:1.05rem;
+    width:34px; flex-shrink:0;
+  }
+  .why-list h4{ font-size:1.02rem; margin-bottom:4px; }
+  .why-list p{ color:var(--ink-soft); font-size:.92rem; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ padding:110px 0; background:var(--ice); }
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px; gap:16px;
+  }
+  .gallery-grid a{ position:relative; border-radius:18px; overflow:hidden; display:block; }
+  .gallery-grid img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .gallery-grid a:hover img{ transform:scale(1.08); }
+  .gallery-grid a::after{
+    content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, rgba(8,58,84,.55));
+    opacity:0; transition:opacity .3s ease;
+  }
+  .gallery-grid a:hover::after{ opacity:1; }
+  .g1{ grid-column:span 2; grid-row:span 2; }
+  .g4{ grid-column:span 2; }
+
+  /* ---------- TEAM ---------- */
+  .team{ padding:110px 0; background:var(--white); }
+  .team-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  .team-card{ text-align:center; }
+  .team-photo{
+    border-radius:24px; overflow:hidden; aspect-ratio:3/3.4; margin-bottom:20px; box-shadow:var(--shadow-sm);
+    position:relative;
+  }
+  .team-photo img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .team-card:hover .team-photo img{ transform:scale(1.06); }
+  .team-card h3{ font-size:1.15rem; margin-bottom:4px; }
+  .team-card .role{ color:var(--sky); font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px; }
+  .team-card p{ color:var(--ink-soft); font-size:.9rem; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi{ padding:110px 0; background:var(--ice); }
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .testi-card{
+    background:var(--white); border-radius:var(--radius); padding:32px; box-shadow:var(--shadow-sm);
+    border:1px solid var(--line); display:flex; flex-direction:column; gap:18px;
+  }
+  .testi-card .stars{ color:#ffb020; letter-spacing:3px; font-size:.95rem; }
+  .testi-card p{ color:var(--ink-soft); font-size:.96rem; flex-grow:1; }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .testi-person img{ width:48px; height:48px; border-radius:50%; object-fit:cover; }
+  .testi-person b{ display:block; font-size:.92rem; color:var(--navy); }
+  .testi-person span{ font-size:.8rem; color:var(--ink-soft); }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta{
+    position:relative; background:linear-gradient(120deg, var(--deep), var(--sky));
+    padding:90px 0; text-align:center; overflow:hidden;
+  }
+  .cta h2{ color:var(--white); font-size:clamp(1.8rem,3vw,2.5rem); margin-bottom:16px; }
+  .cta p{ color:rgba(255,255,255,.88); max-width:520px; margin:0 auto 34px; font-size:1.02rem; }
+  .cta-actions{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .cta-ring{ position:absolute; border:1px solid rgba(255,255,255,.25); border-radius:50%; }
+  .cta-ring.r1{ width:420px; height:420px; top:-220px; left:-120px; }
+  .cta-ring.r2{ width:280px; height:280px; bottom:-160px; right:-60px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ padding:110px 0; background:var(--white); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .contact-info-list{ display:grid; gap:20px; margin:30px 0 34px; }
+  .info-row{ display:flex; gap:16px; align-items:flex-start; }
+  .info-row .ic{
+    width:44px; height:44px; border-radius:13px; background:var(--sky-soft); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .info-row .ic svg{ width:20px; height:20px; stroke:var(--deep); }
+  .info-row strong{ display:block; font-size:.95rem; color:var(--navy); }
+  .info-row span, .info-row a{ font-size:.9rem; color:var(--ink-soft); }
+  .map-frame{ border-radius:22px; overflow:hidden; box-shadow:var(--shadow-sm); border:1px solid var(--line); }
+  .map-frame iframe{ width:100%; height:230px; border:0; display:block; }
+
+  .form-card{
+    background:var(--ice); border-radius:var(--radius); padding:38px; box-shadow:var(--shadow-sm);
+    border:1px solid var(--line);
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .field{ display:flex; flex-direction:column; gap:7px; }
+  .field label{ font-size:.82rem; font-weight:700; color:var(--navy); }
+  .field input, .field select, .field textarea{
+    padding:13px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--white);
+    font-family:'Manrope',sans-serif; font-size:.92rem; color:var(--ink); transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--sky); outline:none; }
+  .field.full{ grid-column:1 / -1; }
+  .form-note{ font-size:.8rem; color:var(--ink-soft); margin-top:14px; text-align:center; }
+  .form-success{
+    display:none; text-align:center; padding:40px 10px;
+  }
+  .form-success.show{ display:block; }
+  .form-success .check{
+    width:60px; height:60px; border-radius:50%; background:var(--deep); color:var(--white);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:1.6rem;
+  }
+  .form-fields.hide{ display:none; }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ background:var(--navy); color:rgba(255,255,255,.75); padding:70px 0 26px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:44px; margin-bottom:50px; }
+  .footer .logo{ color:var(--white); margin-bottom:14px; }
+  .footer-about p{ font-size:.9rem; max-width:280px; margin-bottom:20px; }
+  .social-row{ display:flex; gap:12px; }
+  .social-row a{
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.08);
+    display:flex; align-items:center; justify-content:center; transition:background .2s ease;
+  }
+  .social-row a:hover{ background:var(--sky); }
+  .social-row svg{ width:16px; height:16px; stroke:var(--white); fill:none; }
+  .footer h4{ color:var(--white); font-size:.95rem; margin-bottom:18px; font-family:'Manrope',sans-serif; font-weight:700; }
+  .footer-links{ display:grid; gap:12px; }
+  .footer-links a{ font-size:.9rem; transition:color .2s ease; }
+  .footer-links a:hover{ color:var(--sky-light); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:.82rem;
+  }
+
+  /* ---------- WhatsApp float ---------- */
+  .float-btn{
+    position:fixed; bottom:26px; right:26px; z-index:900; width:58px; height:58px; border-radius:50%;
+    background:var(--deep); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-lg);
+    transition:transform .25s ease;
+  }
+  .float-btn:hover{ transform:scale(1.08); }
+  .float-btn svg{ width:26px; height:26px; stroke:var(--white); fill:none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid, .why-grid, .contact-grid{ grid-template-columns:1fr; }
+    .why-photo{ order:2; margin-top:50px; }
+    .services-grid, .team-grid, .testi-grid{ grid-template-columns:repeat(2,1fr); }
+    .trust-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .g1{ grid-column:span 2; grid-row:span 1; }
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:600px){
+    .container{ padding:0 20px; }
+    .hero{ padding:130px 0 60px; }
+    .hero-actions{ flex-direction:column; align-items:stretch; }
+    .hero-stats{ gap:24px; }
+    .services-grid, .team-grid, .testi-grid, .trust-grid, .gallery-grid, .footer-grid{ grid-template-columns:1fr; }
+    .g1, .g4{ grid-column:span 1; grid-row:span 1; }
+    .form-row{ grid-template-columns:1fr; }
+    .float-card{ display:none; }
+    .cta-actions, .form-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="#DFF2FA"/>
+        <path d="M13 17c0-3.5 2.8-6 6-6h2c3.2 0 6 2.5 6 6 0 2-1 3.6-1.6 5.4-.6 1.8-1 3.8-1.6 5.4-.4 1.1-1 2.2-2.3 2.2s-1.7-1-2-2.1c-.3-1.1-.4-2.4-1.5-2.4s-1.2 1.3-1.5 2.4c-.3 1.1-.7 2.1-2 2.1s-1.9-1.1-2.3-2.2c-.6-1.6-1-3.6-1.6-5.4C14 20.6 13 19 13 17z" fill="#3FA6DC"/>
+      </svg>
+      Azure Dental
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#gallery">Clinic</a>
+      <a href="#team">Team</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+15551234567">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (555) 123-4567
+      </a>
+      <a href="#contact" class="btn btn-primary">Book Appointment</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Trusted family &amp; cosmetic dentistry</span>
+      <h1>Healthy smiles, <em>clear</em> as the sky above.</h1>
+      <p class="lead">Azure Dental Clinic blends gentle, modern care with a calm, bright space designed to put you at ease — from routine cleanings to complete smile makeovers.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book Appointment</a>
+        <a href="tel:+15551234567" class="btn btn-outline-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Us Now
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>15+</b><span>Years in practice</span></div>
+        <div class="hero-stat"><b>20k+</b><span>Happy patients</span></div>
+        <div class="hero-stat"><b>4.9/5</b><span>Average rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-blob b1"></div>
+      <div class="hero-blob b2"></div>
+      <div class="hero-photo-frame">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Bright, modern hallway inside Azure Dental Clinic">
+      </div>
+      <div class="float-card rating">
+        <span class="stars">★★★★★</span>
+        <div><b>4.9 / 5.0</b><span style="font-size:.75rem;color:var(--ink-soft)">from 1,240 reviews</span></div>
+      </div>
+      <div class="float-card patients">
+        <div class="avatar-stack">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1611695434369-a8f5d76ceb7b?auto=format&fit=crop&w=100&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=100&q=80" alt="">
+        </div>
+        <div><b style="font-family:'Fraunces',serif;">20,000+</b><span style="font-size:.75rem;color:var(--ink-soft)">smiles treated</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave wave-white" viewBox="0 0 1440 90" preserveAspectRatio="none" style="margin-top:-2px;"><path d="M0,40 C 320,110 1120,-30 1440,40 L1440,90 L0,90 Z"></path></svg>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg></div>
+        <div><strong>Licensed &amp; insured</strong><span>Board-certified dentists</span></div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div><strong>Same-day visits</strong><span>Emergency slots daily</span></div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 7h-3V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a1 1 0 0 0-1 1v3a5 5 0 0 0 5 5h.28a6 6 0 0 0 11.44 0H20a5 5 0 0 0 5-5V8a1 1 0 0 0-1-1z"/></svg></div>
+        <div><strong>Sterile, modern tools</strong><span>Digital X-rays &amp; scans</span></div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4.5-4 8-10 11z"/></svg></div>
+        <div><strong>Gentle, patient-first</strong><span>Calm rooms, clear pricing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">What we treat</span>
+      <h2>Complete care for every stage of your smile</h2>
+      <p>From your first cleaning to advanced restorative work, our team plans each visit around your comfort and your goals.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24"><path d="M12 3c-3 0-5.5 2.2-5.5 5.4 0 1.8.9 3.2 1.4 4.8.5 1.6.9 3.4 1.4 4.8.4 1 .9 2 2.1 2s1.6-.9 1.9-1.9c.3-1 .3-2.2 1.4-2.2s1.1 1.2 1.4 2.2c.3 1 .7 1.9 1.9 1.9s1.7-1 2.1-2c.5-1.4.9-3.2 1.4-4.8.5-1.6 1.4-3 1.4-4.8C21.5 5.2 19 3 16 3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>General Checkups</h3>
+        <p>Thorough cleanings and exams that catch small issues before they grow.</p>
+        <a href="#contact">Book a checkup <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v3a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V4z" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11v4a3 3 0 0 0 6 0v-4" stroke-width="1.6"/></svg></div>
+        <h3>Teeth Whitening</h3>
+        <p>Safe, dentist-supervised whitening for a brighter smile in one visit.</p>
+        <a href="#contact">See the results <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6" rx="3" stroke-width="1.6"/><path d="M8 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 15v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2" stroke-width="1.6"/></svg></div>
+        <h3>Braces &amp; Aligners</h3>
+        <p>Traditional braces and clear aligners tailored to your bite and lifestyle.</p>
+        <a href="#contact">Start your plan <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24"><path d="M12 4v16M12 4c-2 0-3 1.5-3 3s1 3 3 3 3 1.5 3 3-1 3-3 3" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Dental Implants</h3>
+        <p>Permanent, natural-looking replacements for missing or damaged teeth.</p>
+        <a href="#contact">Ask about implants <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <h3>Root Canal Therapy</h3>
+        <p>Comfortable, precise treatment that saves teeth and relieves pain fast.</p>
+        <a href="#contact">Get relief today <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5C5 7 7 5 9.5 5c1.2 0 2 .6 2.5 1.4C12.5 5.6 13.3 5 14.5 5 17 5 19 7 19 10.5 19 15.6 12 20 12 20z" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <h3>Kids' Dentistry</h3>
+        <p>Friendly, patient care that helps children feel safe from their first visit.</p>
+        <a href="#contact">Book for your child <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why" id="why">
+  <div class="container why-grid">
+    <div class="why-photo reveal">
+      <img src="https://images.unsplash.com/photo-1606811842243-af7e16970c1f?auto=format&fit=crop&w=800&q=80" alt="Dentist at Azure Dental Clinic reviewing a patient's chart">
+      <div class="why-badge">
+        <b>98%</b>
+        <span>patients return<br>within 12 months</span>
+      </div>
+    </div>
+    <div class="why-copy reveal">
+      <span class="eyebrow">Why patients choose us</span>
+      <h2>Dentistry that feels as easy as a clear afternoon</h2>
+      <p style="color:var(--ink-soft); margin-top:14px;">We built Azure Dental around one idea: visiting the dentist shouldn't be stressful. Every room, every appointment, and every explanation is designed to keep things simple and calm.</p>
+      <ul class="why-list">
+        <li>
+          <span class="num">01</span>
+          <div><h4>Transparent pricing</h4><p>You'll know the full cost before any treatment begins — no surprises.</p></div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div><h4>On-time appointments</h4><p>Our schedule is built around real visit lengths, so you're rarely kept waiting.</p></div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div><h4>Comfort-first rooms</h4><p>Noise-dampened rooms, warm blankets, and calming light in every chair.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<svg class="wave wave-ice" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C 400,-20 1040,120 1440,30 L1440,90 L0,90 Z"></path></svg>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Take a look inside</span>
+      <h2>A clinic designed to feel calm, not clinical</h2>
+      <p>Soft light, clean lines, and quiet rooms — a space that feels closer to a spa than a waiting room.</p>
+    </div>
+    <div class="gallery-grid">
+      <a href="#" class="g1 reveal"><img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=900&q=80" alt="Treatment room with modern dental chair"></a>
+      <a href="#" class="reveal"><img src="https://images.unsplash.com/photo-1616391182219-e080b4d1043a?auto=format&fit=crop&w=600&q=80" alt="Comfortable dental chair"></a>
+      <a href="#" class="reveal"><img src="https://images.unsplash.com/photo-1770321119305-f191c09c5801?auto=format&fit=crop&w=600&q=80" alt="Modern dental equipment and monitor"></a>
+      <a href="#" class="g4 reveal"><img src="https://images.unsplash.com/photo-1704455306925-1401c3012117?auto=format&fit=crop&w=900&q=80" alt="Clean, modern treatment room"></a>
+      <a href="#" class="reveal"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80" alt="Bright sterilization and sink area"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Meet the team</span>
+      <h2>Friendly faces behind every visit</h2>
+      <p>Our dentists and hygienists bring decades of combined experience — and a shared belief that kindness is part of good care.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1606811842243-af7e16970c1f?auto=format&fit=crop&w=500&q=80" alt="Dr. Marcus Lane, lead dentist"></div>
+        <h3>Dr. Marcus Lane</h3>
+        <div class="role">Lead Dentist, DDS</div>
+        <p>15 years in general &amp; cosmetic dentistry, focused on gentle restorative care.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=500&q=80" alt="Dr. Elena Cho, orthodontist"></div>
+        <h3>Dr. Elena Cho</h3>
+        <div class="role">Orthodontist, DMD</div>
+        <p>Specialist in braces and clear aligners for both teens and adults.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-photo"><img src="https://images.unsplash.com/photo-1609207825181-52d3214556dd?auto=format&fit=crop&w=500&q=80" alt="James Okafor, dental hygienist"></div>
+        <h3>James Okafor</h3>
+        <div class="role">Senior Hygienist</div>
+        <p>Leads our preventive care program with a calm, detail-focused approach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testi" id="testimonials">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Patient stories</span>
+      <h2>Real visits, real smiles</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"I used to dread dentist visits. Azure changed that completely — the team explains everything and never rushes you."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="">
+          <div><b>Hannah Reyes</b><span>Patient since 2021</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"Booked a same-day emergency appointment for a cracked tooth and was seen within the hour. Genuinely grateful."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1611695434369-a8f5d76ceb7b?auto=format&fit=crop&w=100&q=80" alt="">
+          <div><b>Priya Nair</b><span>Patient since 2023</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <span class="stars">★★★★★</span>
+        <p>"My son actually looks forward to his checkups now. The kids' room and the staff's patience made all the difference."</p>
+        <div class="testi-person">
+          <img src="https://images.unsplash.com/photo-1562337404-3044c84ac061?auto=format&fit=crop&w=100&q=80" alt="">
+          <div><b>Sofia Martins</b><span>Patient since 2020</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta">
+  <div class="cta-ring r1"></div>
+  <div class="cta-ring r2"></div>
+  <div class="container" style="position:relative;">
+    <h2 class="reveal">Ready for a healthier, brighter smile?</h2>
+    <p class="reveal">New patients get a complimentary consultation and digital X-ray on their first visit.</p>
+    <div class="cta-actions reveal">
+      <a href="#contact" class="btn btn-outline">Book Appointment</a>
+      <a href="tel:+15551234567" class="btn" style="background:var(--white); color:var(--deep);">Call (555) 123-4567</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2 style="margin-top:14px;">Book your visit today</h2>
+      <p style="color:var(--ink-soft); margin-top:10px;">Fill out the form or reach us directly — our front desk usually replies within the hour.</p>
+      <div class="contact-info-list">
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><strong>Visit us</strong><span>482 Harbor View Road, Suite 3, Lakeside</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><strong>Call or text</strong><a href="tel:+15551234567">(555) 123-4567</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></div>
+          <div><strong>Email</strong><a href="mailto:hello@azuredental.example">hello@azuredental.example</a></div>
+        </div>
+        <div class="info-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div><strong>Hours</strong><span>Mon–Fri 8am–6pm · Sat 9am–2pm</span></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Lakeside&output=embed" title="Clinic location map"></iframe>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="form-fields" id="formFields">
+        <h3 style="margin-bottom:6px;">Request an appointment</h3>
+        <p style="color:var(--ink-soft); font-size:.9rem; margin-bottom:24px;">We'll confirm your slot by phone or email within one business day.</p>
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="field"><label for="fname">Full name</label><input id="fname" type="text" placeholder="Jordan Smith" required></div>
+            <div class="field"><label for="fphone">Phone</label><input id="fphone" type="tel" placeholder="(555) 000-0000" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="femail">Email</label><input id="femail" type="email" placeholder="you@email.com" required></div>
+            <div class="field">
+              <label for="fservice">Service</label>
+              <select id="fservice">
+                <option>General Checkup</option>
+                <option>Teeth Whitening</option>
+                <option>Braces &amp; Aligners</option>
+                <option>Dental Implants</option>
+                <option>Root Canal Therapy</option>
+                <option>Kids' Dentistry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full"><label for="fdate">Preferred date</label><input id="fdate" type="date"></div>
+          </div>
+          <div class="form-row">
+            <div class="field full"><label for="fmsg">Notes (optional)</label><textarea id="fmsg" rows="3" placeholder="Tell us anything that would help us prepare"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Confirm Request</button>
+          <p class="form-note">By submitting, you agree to be contacted about your appointment.</p>
+        </form>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="check">✓</div>
+        <h3>Request received!</h3>
+        <p style="color:var(--ink-soft); margin-top:10px;">Thanks — our front desk will confirm your appointment shortly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave wave-navy" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C 380,-10 1080,110 1440,40 L1440,90 L0,90 Z"></path></svg>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" fill="rgba(255,255,255,.1)"/><path d="M13 17c0-3.5 2.8-6 6-6h2c3.2 0 6 2.5 6 6 0 2-1 3.6-1.6 5.4-.6 1.8-1 3.8-1.6 5.4-.4 1.1-1 2.2-2.3 2.2s-1.7-1-2-2.1c-.3-1.1-.4-2.4-1.5-2.4s-1.2 1.3-1.5 2.4c-.3 1.1-.7 2.1-2 2.1s-1.9-1.1-2.3-2.2c-.6-1.6-1-3.6-1.6-5.4C14 20.6 13 19 13 17z" fill="#7ED0EF"/></svg>
+          Azure Dental
+        </div>
+        <p>Modern, gentle dentistry in the heart of Lakeside — open six days a week for the whole family.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 4h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V8a1 1 0 0 1 1-1h3z" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke-width="2"/><path d="M7 10v7M7 7v.01M11 17v-4.5c0-1.4 1-2.5 2.5-2.5s2.5 1.1 2.5 2.5V17" stroke-width="2"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#why">Why Us</a>
+          <a href="#gallery">Our Clinic</a>
+          <a href="#team">Team</a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <div class="footer-links">
+          <a href="#services">General Checkups</a>
+          <a href="#services">Teeth Whitening</a>
+          <a href="#services">Braces &amp; Aligners</a>
+          <a href="#services">Dental Implants</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="tel:+15551234567">(555) 123-4567</a>
+          <a href="mailto:hello@azuredental.example">hello@azuredental.example</a>
+          <a href="#contact">482 Harbor View Road, Lakeside</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Azure Dental Clinic. All rights reserved.</span>
+      <span>Design template — replace placeholder details before publishing.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-btn" href="tel:+15551234567" aria-label="Call the clinic now">
+  <svg viewBox="0 0 24 24" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<script>
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.querySelector('.nav-links');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText += open ? '' : 'position:absolute; top:70px; left:0; right:0; background:#fff; flex-direction:column; padding:24px 32px; box-shadow:0 20px 30px -20px rgba(8,58,84,.3);';
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // fake form submit
+  const form = document.getElementById('bookingForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formFields').classList.add('hide');
+    document.getElementById('formSuccess').classList.add('show');
+  });
+</script>
+</body>
+</html>
